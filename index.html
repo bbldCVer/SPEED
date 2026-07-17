@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="SPEED is a one-step pixel diffusion framework for high-quality video frame interpolation, accepted to ACM MM 2026.">
+  <meta name="keywords"
+        content="SPEED, video frame interpolation, one-step diffusion, pixel diffusion, ACM MM 2026">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPEED: One-Step Pixel Diffusion for High-quality Video Frame Interpolation</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+
+<section class="hero publication-header">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            SPEED: One-Step Pixel Diffusion for High-quality Video Frame Interpolation
+          </h1>
+
+          <div class="publication-venue-container">
+            <p class="subtitle is-4 publication-venue">ACM MM 2026</p>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Zihao Zhang<sup>1,2,*</sup>,</span>
+            <span class="author-block">Haoyu Zhao<sup>1,*</sup>,</span>
+            <span class="author-block">Siqian Yang<sup>2</sup>,</span>
+            <span class="author-block">Yidi Wu<sup>2</sup>,</span>
+            <span class="author-block">Yudong Jiang<sup>2</sup>,</span>
+            <span class="author-block">Zuxuan Wu<sup>1,&dagger;</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors publication-affiliations">
+            <span class="author-block"><sup>1</sup>Fudan University</span>
+            <span class="author-block"><sup>2</sup>Bilibili Inc</span>
+            <p class="author-note">
+              <sup>*</sup>Equal contribution. <sup>&dagger;</sup>Corresponding author.
+            </p>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#"
+                   aria-disabled="true"
+                   class="external-link button is-normal is-rounded is-dark is-disabled">
+                  <span class="icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </span>
+                  <span>Paper Coming Soon</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://huggingface.co/zhZ524/SPEED/tree/main"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fa-solid fa-cube"></i>
+                  </span>
+                  <span>Model</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://github.com/bbldCVer/SPEED"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fa-brands fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Diffusion models have recently achieved strong results in Video Frame Interpolation (VFI), but
+            existing latent diffusion approaches still lose fine-grained details during VAE encoding and decoding
+            and suffer from expensive multi-step sampling. SPEED addresses both limitations with a one-step pixel
+            diffusion framework: it performs interpolation directly in RGB pixel space and generates the
+            intermediate frame with a single forward pass.
+          </p>
+          <p>
+            SPEED combines a progressive multi-stage Transformer, Noise-Update-Only Attention, and Drift-aware
+            Timestep Sampling. The model first captures global motion with large patches, then refines structural
+            alignment, and finally synthesizes high-frequency textures with fine-grained patches. This design
+            preserves sharp details while improving inference speed and memory efficiency.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pipeline-section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Pipeline</h2>
+        <div class="publication-image" data-placeholder="Missing static/images/pipeline.svg">
+          <img src="./static/images/pipeline.svg" alt="Pipeline of SPEED">
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>
+            We introduce SPEED, a one-step pixel diffusion framework for high-quality video frame interpolation.
+            Unlike previous latent diffusion VFI methods, SPEED performs denoising directly in the RGB pixel
+            space, avoiding VAE-induced detail loss while bypassing expensive iterative sampling.
+          </p>
+          <p>
+            Our framework adopts a progressive multi-stage Transformer with dynamic patch scaling from
+            <code>64 -&gt; 32 -&gt; 16</code>, enabling a macroscopic-to-microscopic generation process that first
+            captures large-scale motion, then refines structural alignment, and finally synthesizes fine-grained
+            textures. We further introduce Noise-Update-Only (NUO) Attention to update only the noisy target-frame
+            tokens while preserving clean condition-frame semantics, and Drift-aware Timestep Sampling (DTS) with
+            direct clean-frame prediction to enable high-quality one-step inference.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section visualization-results-section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Visualization Results</h2>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero is-light is-small">
+    <div class="hero-body">
+      <div class="container is-max-widescreen">
+        <div class="results-carousel-wrapper">
+          <button class="carousel-control carousel-control-left"
+                  type="button"
+                  aria-label="Show previous visualization result"
+                  data-carousel-prev>
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div id="results-carousel" class="carousel results-carousel" data-carousel>
+            <div class="carousel-item publication-image wide-image"
+                 data-placeholder="Missing static/images/visualization.svg">
+              <img src="./static/images/visualization.svg"
+                   alt="Visual comparison of SPEED with previous video frame interpolation methods">
+            </div>
+
+            <div class="carousel-item publication-image wide-image"
+                 data-placeholder="Missing static/images/appendix_visualization.svg">
+              <img src="./static/images/appendix_visualization.svg"
+                   alt="Additional qualitative results of SPEED">
+            </div>
+          </div>
+
+          <button class="carousel-control carousel-control-right"
+                  type="button"
+                  aria-label="Show next visualization result"
+                  data-carousel-next>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="carousel-dots" aria-label="Visualization result selector">
+          <button class="carousel-dot is-active" type="button" aria-label="Show visualization result 1"></button>
+          <button class="carousel-dot" type="button" aria-label="Show visualization result 2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="section result-section">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">High-Resolution Comparison</h2>
+      </div>
+    </div>
+    <div class="publication-image wide-image" data-placeholder="Missing static/images/high_res_visualization.svg">
+      <img src="./static/images/high_res_visualization.svg"
+           alt="High-resolution visual comparison of SPEED">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{zhang2026speed,
+  title     = {SPEED: One-Step Pixel Diffusion for High-quality Video Frame Interpolation},
+  author    = {Zhang, Zihao and Zhao, Haoyu and Yang, Siqian and Wu, Yidi and Jiang, Yudong and Wu, Zuxuan},
+  booktitle = {Proceedings of the ACM International Conference on Multimedia},
+  year      = {2026},
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        Template adapted from
+        <a href="https://github.com/bbldCVer/EDEN/tree/pages">EDEN</a>
+        and
+        <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="./static/js/index.js"></script>
+</body>
+</html>
